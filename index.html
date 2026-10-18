@@ -345,8 +345,9 @@ html[dir="rtl"] .nav::after{transform-origin:right}
   100%{opacity:0;transform:scale(1)}
 }
 .bgphotos::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,10,11,.35),rgba(13,10,11,.15) 40%,rgba(13,10,11,.45))}
-.nav,main,footer{position:relative;z-index:1}
-.nav{position:sticky}
+main,footer{position:relative;z-index:1}
+/* the bar stays above every section while scrolling */
+.nav{position:sticky;top:0;z-index:50;background:rgba(13,10,11,.94)}
 @media (prefers-reduced-motion:reduce){ .bgphotos i{animation:none} .bgphotos i:first-child{opacity:.15} }
 
 /* ---------- hero trio: portrait 4:5, wide reel 16:9, vertical reel 9:16, all the same height ---------- */
