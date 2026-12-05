@@ -1043,6 +1043,15 @@ main > section:not(.hero) > .wrap > .pxfx{position:absolute;inset:0;overflow:hid
 @keyframes pxOut{to{opacity:0;transform:scale(.4)}}
 @media (prefers-reduced-motion:reduce){ .pxfx i{animation:none;opacity:.25} .dtile{transition:none} }
 
+
+/* phones: light mode so iOS Safari does not run out of memory */
+main > section.off *{animation-play-state:paused !important}
+html.lite *{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html.lite main > section > .wrap{will-change:auto !important;transform:none !important}
+html.lite .sc i,html.lite .kit-b img,html.lite .avatar.avatar-px img.pxme{filter:none !important}
+html.lite .kit-b img{animation:none}
+html.lite .dtile{transition-duration:.35s}
+html.lite .bgphotos i{filter:none}
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("theme");document.documentElement.dataset.theme=t||"navy";})();</script>
 </head>
@@ -1440,6 +1449,8 @@ const L = g => LANG === "en" ? g.en : g.ar;
 /* Deck: cards stacked behind each other (videos) or a sliding album (photos) */
 const CHEV = '<svg viewBox="0 0 14 14"><path d="M5 2l5 5-5 5"/></svg>';
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const LITE = matchMedia("(hover: none), (max-width: 860px)").matches;
+if(LITE) document.documentElement.classList.add("lite");
 const pad2 = n => String(n).padStart(2, "0");
 class Deck{
   constructor(el, items, mode){
@@ -1844,7 +1855,7 @@ renderContact();
 
 /* scroll motion: every folder rises from a tilt as it comes in, and tips back into the cabinet as it goes */
 (function(){
-  if(REDUCED) return;
+  if(REDUCED || LITE) return;
   const root = document.documentElement; root.classList.add("scrub");
   const items = [...document.querySelectorAll("main > section:not(.hero) > .wrap")].map(w => ({ w, sec: w.parentElement }));
   const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
@@ -2021,10 +2032,15 @@ document.querySelectorAll("[data-px]").forEach(el => { el.innerHTML = pixelSVG(e
   const COLS = 14, ROWS = 7;
   document.querySelectorAll("main > section:not(.hero) > .wrap").forEach(w => {
     const fx = document.createElement("div"); fx.className = "pxfx"; fx.setAttribute("aria-hidden", "true");
-    fx.innerHTML = Array.from({ length: 16 }, () => `<i style="left:${rnd(2,98).toFixed(1)}%;top:${rnd(10,95).toFixed(1)}%;--s:${[4,6,8,10][Math.floor(rnd(0,4))]}px;--dl:${rnd(0,9).toFixed(2)}s;--du:${rnd(7,14).toFixed(2)}s;--c:${Math.random() < .55 ? "var(--t-accent)" : "var(--t-text)"}"></i>`).join("");
+    fx.innerHTML = Array.from({ length: LITE ? 5 : 16 }, () => `<i style="left:${rnd(2,98).toFixed(1)}%;top:${rnd(10,95).toFixed(1)}%;--s:${[4,6,8,10][Math.floor(rnd(0,4))]}px;--dl:${rnd(0,9).toFixed(2)}s;--du:${rnd(7,14).toFixed(2)}s;--c:${Math.random() < .55 ? "var(--t-accent)" : "var(--t-text)"}"></i>`).join("");
     w.prepend(fx);
   });
 })();
+/* pause looping animations in folders that are off screen */
+if("IntersectionObserver" in window){
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("off", !e.isIntersecting)), { rootMargin: "150px 0px" });
+  document.querySelectorAll("main > section").forEach(s => io.observe(s));
+}
 /* a pixel icon beside every section title */
 { const ICON = { work:"camera", ai:"robot", stills:"photo", designs:"pen", gear:"lens", me:"person", awards:"trophy", shots:"clap", contact:"mail" };
   Object.entries(ICON).forEach(([id, px]) => {
