@@ -9,8 +9,11 @@
 <meta name="description" content="Karam Sioued، مصوّر فيديو ومونتير وطيّار درون مقيم في الدوحة. أعماله في العقارات والسيارات والإعلانات والتصوير الجوي والتغطيات الصحفية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Handjet:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=VT323&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=VT323&display=swap">
 <style>
+/* pixel font for Latin only: Safari cannot join the Arabic letters of Handjet, so Arabic falls through to IBM Plex Sans Arabic */
+@font-face{font-family:"HandjetL";src:url(media/fonts/handjet-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2193}
+
 @font-face{font-family:"ZainMob";src:url(media/fonts/zain-200.ttf) format("truetype");font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
 /* Near-black ground, ivory type, Qatar-maroon accent; anything sitting on a photo or a maroon
    block uses the --on-dark pair.
@@ -645,8 +648,8 @@ html[lang="en"] .dock-label{font-family:var(--px);font-size:13px;letter-spacing:
    ===================================================================== */
 :root{
   --body:"Space Grotesk","IBM Plex Sans Arabic","Geeza Pro",sans-serif;
-  --display:"Handjet","IBM Plex Sans Arabic",sans-serif;
-  --ar-display:"Handjet","IBM Plex Sans Arabic",sans-serif;
+  --display:"HandjetL","IBM Plex Sans Arabic",sans-serif;
+  --ar-display:"HandjetL","IBM Plex Sans Arabic",sans-serif;
   --sh-1:0 1px 0 rgba(255,255,255,.35) inset,0 2px 4px rgba(0,0,0,.12),0 12px 24px -10px rgba(0,0,0,.45);
   --sh-2:0 2px 6px rgba(0,0,0,.16),0 24px 48px -18px rgba(0,0,0,.6),0 60px 120px -50px rgba(0,0,0,.7);
   --paper:#f2e9d3; --paper-2:#e6d8b6;
