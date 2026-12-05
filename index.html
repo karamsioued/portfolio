@@ -1062,6 +1062,21 @@ html[lang="ar"] *:not([dir="ltr"]):not([dir="ltr"] *),html[lang="en"] .lang{lett
 /* phones: the photo viewer just fades in, no zoom or slide */
 html.lite .lb-frame,html.lite .lb-frame.from-next,html.lite .lb-frame.from-prev{transform:none !important;transition:opacity .22s ease !important}
 html.lite .pc{transition-delay:0ms !important}
+/* phones: all 8 section tabs on screen (two rows), no hidden "contact" tab */
+@media (max-width:600px){
+  .ftabs{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px !important;overflow:visible !important;padding:14px 2px 8px !important}
+  .ftabs a{justify-content:center;padding:7px 4px 8px !important;font-size:14px !important;min-width:0;white-space:nowrap}
+  html[lang="en"] .ftabs a{font-size:10px !important;letter-spacing:0 !important}
+  .ftabs a::before{height:6px !important}
+  .nav .wrap{height:auto !important;align-items:center}
+  .tabs{flex-wrap:wrap !important;overflow:visible !important;row-gap:14px !important;gap:14px 6px !important;padding-inline:0 !important}
+  .tabs .tab{font-size:14px !important;padding:8px 12px 9px !important}
+  .px-mascot{inset-inline-end:2% !important;width:48px !important;top:-34% !important}
+  html[dir="rtl"] .px-mascot{inset-inline-start:2% !important;inset-inline-end:auto !important}
+}
+/* phones: show every folder and its content straight away (no scroll reveal) */
+html.lite main > section > .wrap{opacity:1 !important;transform:none !important;transition:none !important}
+html.lite .rv{opacity:1 !important;transform:none !important;filter:none !important;transition:none !important}
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("theme");document.documentElement.dataset.theme=t||"navy";})();</script>
 </head>
@@ -1634,10 +1649,11 @@ class Pile{
         this.load(c);
       });
     } else {
-      const H = Math.round(Math.min(600, Math.max(360, innerHeight * .62)));
-      this.stage.style.height = H + "px";
+      let H = Math.round(Math.min(600, Math.max(360, innerHeight * .62)));
       let h = H * .88, w = h * (this.portrait ? .78 : 1.5);
       if(w > W * .84){ w = W * .84; h = w / (this.portrait ? .78 : 1.5); }
+      H = Math.min(H, Math.round(h + 80));
+      this.stage.style.height = H + "px";
       this.cards.forEach((c, i) => {
         const p = (i - this.top + this.n) % this.n;
         c.style.transitionDelay = "0ms";
