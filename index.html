@@ -1057,6 +1057,11 @@ html.lite .lb{transition-duration:.25s}
 html.lite .bgphotos i{animation:none !important;opacity:0 !important}
 html.lite .bgphotos i:first-child{opacity:.12 !important}
 html.lite .pc{transition-duration:.45s}
+/* Arabic: any letter-spacing breaks the joined letters in Safari */
+html[lang="ar"] *:not([dir="ltr"]):not([dir="ltr"] *),html[lang="en"] .lang{letter-spacing:0 !important}
+/* phones: the photo viewer just fades in, no zoom or slide */
+html.lite .lb-frame,html.lite .lb-frame.from-next,html.lite .lb-frame.from-prev{transform:none !important;transition:opacity .22s ease !important}
+html.lite .pc{transition-delay:0ms !important}
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("theme");document.documentElement.dataset.theme=t||"navy";})();</script>
 </head>
@@ -1772,7 +1777,7 @@ function lbShow(w, dir){
   void frame.offsetWidth;
   const go = () => requestAnimationFrame(() => requestAnimationFrame(() => { frame.classList.remove("from-next", "from-prev"); frame.classList.add("in"); }));
   const im = frame.querySelector("img");
-  if(im && im.decode) Promise.race([im.decode().catch(() => {}), new Promise(res => setTimeout(res, 700))]).then(go); else go();
+  if(im && im.decode) Promise.race([im.decode().catch(() => {}), new Promise(res => setTimeout(res, 250))]).then(go); else go();
 }
 function openLB(w, list, index){
   lastFocus = document.activeElement;
