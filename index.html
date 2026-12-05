@@ -1052,6 +1052,11 @@ html.lite .sc i,html.lite .kit-b img,html.lite .avatar.avatar-px img.pxme{filter
 html.lite .kit-b img{animation:none}
 html.lite .dtile{transition-duration:.35s}
 html.lite .bgphotos i{filter:none}
+html.lite .lb-frame{filter:none !important;transition-duration:.35s !important}
+html.lite .lb{transition-duration:.25s}
+html.lite .bgphotos i{animation:none !important;opacity:0 !important}
+html.lite .bgphotos i:first-child{opacity:.12 !important}
+html.lite .pc{transition-duration:.45s}
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("theme");document.documentElement.dataset.theme=t||"navy";})();</script>
 </head>
@@ -1662,7 +1667,7 @@ function mount(groups, tabsEl, deckEl, mode){
       ? ({ src: it[0], o: it[2], g: it[3] || set, image: !!(it[3] || set).image })
       : ({ id: it[0], o: it[2], g: it[3] || set, image: !!(it[3] || set).image }));
   };
-  const build = () => { if(deck) deck.destroy(); deck = makeDeck(deckEl, items(), mode); };
+  const build = () => { const wasOpen = !!(deck && deck.isOpen); if(deck) deck.destroy(); deck = makeDeck(deckEl, items(), mode); if(wasOpen && deck.spread) deck.spread(); };
   function render(){
     tabsEl.innerHTML = groups.map(g=>`<button class="tab" role="tab" type="button" data-key="${g.key}" aria-selected="${g.key===current}">${L(g)}</button>`).join("");
     build();
@@ -1765,7 +1770,9 @@ function lbShow(w, dir){
   frame.style.aspectRatio = w.image ? String(w.ratio) : "";
   frame.innerHTML = lbContent(w);
   void frame.offsetWidth;
-  requestAnimationFrame(() => requestAnimationFrame(() => { frame.classList.remove("from-next", "from-prev"); frame.classList.add("in"); }));
+  const go = () => requestAnimationFrame(() => requestAnimationFrame(() => { frame.classList.remove("from-next", "from-prev"); frame.classList.add("in"); }));
+  const im = frame.querySelector("img");
+  if(im && im.decode) Promise.race([im.decode().catch(() => {}), new Promise(res => setTimeout(res, 700))]).then(go); else go();
 }
 function openLB(w, list, index){
   lastFocus = document.activeElement;
@@ -2070,7 +2077,7 @@ if("IntersectionObserver" in window){
 /* ============ motion ============ */
 (function(){
   // smooth scrolling (Lenis) + anchor links glide to their section
-  if(window.Lenis && !REDUCED){
+  if(window.Lenis && !REDUCED && !LITE){
     const lenis = new Lenis({ lerp: .055, smoothWheel: true, wheelMultiplier: .85, touchMultiplier: 1.4 });
     window.__lenis = lenis;
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
