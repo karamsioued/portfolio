@@ -1147,6 +1147,23 @@ html[dir="rtl"] .pv-nav.prev svg{transform:none}
 html[dir="rtl"] .pv-nav.next svg{transform:scaleX(-1)}
 .pv.single .pv-nav{display:none}
 @media (hover:none),(max-width:700px){ .pv-nav{display:none} }
+/* =====================================================================
+   v19 · scroll mascot
+   ===================================================================== */
+.mascot{position:fixed;left:0;top:0;z-index:15;width:clamp(96px,11vw,170px);pointer-events:none;opacity:0;visibility:hidden;will-change:transform,opacity}
+.mascot-in{position:relative;animation:mascotBob 3.4s ease-in-out infinite}
+.mascot-in img{display:block;width:100%;height:auto;image-rendering:pixelated;filter:drop-shadow(0 16px 16px rgba(0,0,0,.45))}
+.mascot-in.hop{animation:mascotHop .5s cubic-bezier(.3,1.6,.4,1),mascotBob 3.4s ease-in-out .5s infinite}
+@keyframes mascotBob{50%{transform:translateY(-8px)}}
+@keyframes mascotHop{0%{transform:scale(1)}30%{transform:scale(.72) translateY(14px)}65%{transform:scale(1.08) translateY(-10px)}100%{transform:scale(1)}}
+.mascot-say{position:absolute;bottom:92%;left:50%;transform:translate(-50%,8px) scale(.85);white-space:nowrap;padding:8px 14px 9px;border-radius:12px;
+  background:#f6efe1;color:#12203a;font:600 15px/1 "IBM Plex Sans Arabic",sans-serif;box-shadow:0 10px 22px -10px rgba(0,0,0,.7);opacity:0;transition:opacity .25s ease,transform .35s cubic-bezier(.3,1.5,.4,1)}
+.mascot-say::after{content:"";position:absolute;top:100%;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:#f6efe1}
+html[lang="en"] .mascot-say{font:400 12px/1 Silkscreen,monospace;letter-spacing:.04em;padding:9px 12px}
+.mascot.talk .mascot-say{opacity:1;transform:translate(-50%,0) scale(1)}
+html.lite .mascot-in img{filter:none}
+@media (max-width:700px){ .mascot-say{font-size:13px;padding:7px 11px 8px} }
+@media (prefers-reduced-motion:reduce){ .mascot-in,.mascot-in.hop{animation:none} }
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("theme");document.documentElement.dataset.theme=t||"navy";})();</script>
 </head>
@@ -2287,6 +2304,83 @@ if("IntersectionObserver" in window){
   const io = new IntersectionObserver(entries => entries.forEach(en => { if(en.isIntersecting){ en.target.querySelectorAll(".rv:not(.in)").forEach(x => x.classList.add("in")); io.unobserve(en.target); } }), { threshold: 0, rootMargin: "0px 0px -10% 0px" });
   document.querySelectorAll("main > section").forEach(sec => io.observe(sec));
   els.filter(el => !el.closest("main > section")).forEach(el => el.classList.add("in"));
+})();
+/* ============ mascot: pixel Karam travels with the scroll, one pose per section ============ */
+(function(){
+  const STAGES = [
+    { id:"work",    img:"work",    ar:"أصوّر وأمنتج",          en:"Shoot & edit" },
+    { id:"ai",      img:"ai",      ar:"أنا والذكاء الاصطناعي", en:"Me & AI" },
+    { id:"stills",  img:"photo",   ar:"لحظة… تصوير!",          en:"Say cheese!" },
+    { id:"designs", img:"design",  ar:"وقت التصميم",           en:"Design time" },
+    { id:"gear",    img:"camera",  ar:"هذه عدّتي",             en:"My gear" },
+    { id:"me",      img:"camera",  ar:"هذا أنا",               en:"That's me" },
+    { id:"awards",  img:"camera",  ar:"إنجازاتي",              en:"Milestones" },
+    { id:"shots",   img:"camera",  ar:"خلف الكاميرا",          en:"Behind the camera" },
+    { id:"contact", img:"contact", ar:"تواصل معي!",            en:"Let's talk!" }
+  ].map(st => ({ ...st, el: document.getElementById(st.id) })).filter(st => st.el);
+  if(!STAGES.length) return;
+  const box = document.createElement("div"); box.className = "mascot"; box.setAttribute("aria-hidden", "true");
+  box.innerHTML = `<div class="mascot-in"><span class="mascot-say"></span><img alt="" decoding="async"></div>`;
+  document.body.appendChild(box);
+  const inner = box.querySelector(".mascot-in"), img = box.querySelector("img"), say = box.querySelector(".mascot-say");
+  /* preload every pose so a switch never flashes */
+  [...new Set(STAGES.map(s => s.img))].forEach(n => { const i = new Image(); i.src = `media/mascot/${n}.webp`; });
+  const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  let cur = -1, sayT = null;
+  const setPose = i => {
+    if(i === cur) return;
+    const first = cur === -1; cur = i;
+    const st = STAGES[i];
+    inner.classList.remove("hop"); void inner.offsetWidth; if(!first) inner.classList.add("hop");
+    setTimeout(() => { img.src = `media/mascot/${st.img}.webp`; }, first ? 0 : 140);
+    say.textContent = LANG === "en" ? st.en : st.ar;
+    box.classList.add("talk"); clearTimeout(sayT); sayT = setTimeout(() => box.classList.remove("talk"), 2200);
+  };
+  RERENDER.push(() => { if(cur >= 0){ const st = STAGES[cur]; say.textContent = LANG === "en" ? st.en : st.ar; } });
+  /* target position from the scroll; the drawn position follows it smoothly */
+  let tx = 0, ty = 0, tr = 0, to = 0, x = 0, y = 0, rot = 0, op = 0, ready = false, running = false;
+  /* section positions are measured once (and again when the page height changes), never per frame */
+  let tops = [], W0 = 150;
+  const measure = () => { const sy = scrollY; tops = STAGES.map(st => st.el.getBoundingClientRect().top + sy); W0 = box.offsetWidth || 150; };
+  measure();
+  if("ResizeObserver" in window) new ResizeObserver(() => { measure(); kick(); }).observe(document.querySelector("main"));
+  addEventListener("load", () => { measure(); kick(); });
+  const target = () => {
+    const vw = innerWidth, vh = innerHeight, W = W0, pad = vw < 700 ? 8 : 26, sy = window.__lenis ? window.__lenis.scroll : scrollY;
+    const rtl = document.documentElement.dir === "rtl";
+    const sideX = k => { const left = (k % 2 === 0) === rtl; return left ? pad : vw - W - pad; };
+    const baseY = vh - W - (vw < 700 ? 14 : 30);
+    // which stage, and how far into the hand-over to the next one
+    let i = 0, b = 0;
+    for(let k = 0; k < STAGES.length; k++){ if(tops[k] - sy < vh * .55) i = k; }
+    const nxt = STAGES[i + 1];
+    if(nxt){ const top = tops[i + 1] - sy; b = clamp((vh * .95 - top) / (vh * .45)); }
+    const e = ease(b);
+    tx = sideX(i) + (nxt ? (sideX(i + 1) - sideX(i)) * e : 0);
+    ty = baseY - Math.sin(Math.PI * b) * Math.min(160, vh * .2);
+    tr = Math.sin(Math.PI * b) * (sideX(i + 1) > sideX(i) ? 10 : -10);
+    const firstTop = tops[0] - sy;
+    to = clamp((vh * .9 - firstTop) / (vh * .3));
+    setPose(b > .5 && nxt ? i + 1 : i);
+  };
+  const frame = () => {
+    target();
+    if(!ready){ x = tx; y = ty; rot = tr; op = to; ready = true; }
+    const k = REDUCED ? 1 : .14;
+    x += (tx - x) * k; y += (ty - y) * k; rot += (tr - rot) * k; op += (to - op) * .2;
+    box.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg)`;
+    box.style.opacity = op.toFixed(3);
+    box.style.visibility = op < .02 ? "hidden" : "visible";
+    const moving = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(tr - rot) + Math.abs(to - op) > .4;
+    if(moving) requestAnimationFrame(frame); else running = false;
+  };
+  const kick = () => { if(!running){ running = true; requestAnimationFrame(frame); } };
+  addEventListener("scroll", kick, { passive: true });
+  addEventListener("resize", () => { measure(); kick(); });
+  if(window.__lenis) window.__lenis.on("scroll", kick);
+  window.__mascot = { target, measure, state: () => ({ tx, ty, to, pose: cur >= 0 ? STAGES[cur].img : null }) };
+  kick();
 })();
 </script>
 </body>
