@@ -1164,6 +1164,88 @@ html[lang="en"] .mascot-say{font:400 12px/1 Silkscreen,monospace;letter-spacing:
 html.lite .mascot-in img{filter:none}
 @media (max-width:700px){ .mascot-say{font-size:13px;padding:7px 11px 8px} }
 @media (prefers-reduced-motion:reduce){ .mascot-in,.mascot-in.hop{animation:none} }
+/* =====================================================================
+   v20 · creative chaos: crooked folders, ribbons, stickers
+   ===================================================================== */
+/* folders overlap a little and sit at different widths */
+main > section#ai, main > section#designs, main > section#awards, main > section#shots{margin-top:-28px}
+#ai > .wrap{max-width:1120px}
+#awards > .wrap{max-width:900px}
+#gear > .wrap{max-width:1160px}
+html.lite #awards > .wrap{max-width:none}
+/* titles on alternating, irregular sides of their folder */
+#ai .head h2, #gear .head h2, #shots .head h2{inset-inline-start:auto;inset-inline-end:0;border-start-start-radius:0;border-start-end-radius:20px}
+#ai .head h2::after, #gear .head h2::after, #shots .head h2::after{inset-inline-end:auto;inset-inline-start:-38px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+html[dir="rtl"] #ai .head h2::after, html[dir="rtl"] #gear .head h2::after, html[dir="rtl"] #shots .head h2::after{clip-path:polygon(0 0,0 100%,100% 100%)}
+html[dir="rtl"] #ai > .wrap, html[dir="rtl"] #gear > .wrap, html[dir="rtl"] #shots > .wrap{border-radius:0 30px 30px 30px}
+html[dir="ltr"] #ai > .wrap, html[dir="ltr"] #gear > .wrap, html[dir="ltr"] #shots > .wrap{border-radius:30px 0 30px 30px}
+#ai .head, #gear .head, #shots .head{text-align:end}
+#ai .head p, #gear .head p, #shots .head p{margin-inline-start:auto;text-align:end}
+#stills .head h2{inset-inline-start:22%}
+#stills .head h2::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:-38px;width:39px;background:inherit;clip-path:polygon(100% 0,100% 100%,0 100%)}
+html[dir="rtl"] #stills .head h2::before{clip-path:polygon(0 0,0 100%,100% 100%)}
+#stills > .wrap{border-radius:30px}
+#awards .head h2{inset-inline-start:40px;transform:rotate(-2deg);transform-origin:0 100%}
+/* the awards folder is a mustard sticky note */
+#awards > .wrap{--t-panel-a:var(--t-accent);background:linear-gradient(180deg,var(--t-accent),color-mix(in srgb,var(--t-accent) 82%,#000))}
+#awards .head h2{background:var(--t-accent);color:var(--t-accent-ink)}
+#awards .award{background:rgba(10,17,28,.9)}
+
+/* ---------- ribbons ---------- */
+.ribbon{position:relative;z-index:6;margin:30px -6vw 0;overflow:hidden;background:var(--t-accent);color:var(--t-accent-ink);transform:rotate(-2.4deg);
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.8);pointer-events:none}
+.ribbon.r2{transform:rotate(1.8deg);background:transparent;color:var(--t-text);border-block:2px solid var(--t-line)}
+.ribbon.r3{transform:rotate(-1.2deg);background:var(--t-text);color:var(--t-bg)}
+.ribbon.r4{transform:rotate(2.6deg)}
+.ribbon-t{display:flex;width:max-content;padding:14px 0 13px;font:700 clamp(18px,2.2vw,30px)/1 var(--ar-display);white-space:pre;animation:ribbon 38s linear infinite;animation-play-state:paused}
+html[lang="en"] .ribbon-t{font:400 clamp(16px,1.8vw,24px)/1 var(--px);letter-spacing:.08em}
+.ribbon.r2 .ribbon-t{animation-direction:reverse;animation-duration:46s}
+.ribbon.r2 .ribbon-t span{-webkit-text-stroke:1px currentColor;color:transparent}
+html[lang="en"] .ribbon.r2 .ribbon-t span{-webkit-text-stroke:0;color:var(--t-muted)}
+.ribbon.go .ribbon-t{animation-play-state:running}
+@keyframes ribbon{to{transform:translateX(-50%)}}
+html[dir="rtl"] .ribbon-t{animation-name:ribbonR}
+@keyframes ribbonR{to{transform:translateX(50%)}}
+.ribbon + section{padding-top:70px}
+
+/* ---------- stickers ---------- */
+.sticker{position:absolute;z-index:5;pointer-events:none;font:400 13px/1 var(--px);letter-spacing:.12em}
+.s-rec{top:22px;inset-inline-end:28px;display:flex;align-items:center;gap:8px;padding:8px 12px;border:2px solid #e2493c;color:#e2493c;border-radius:6px;transform:rotate(4deg)}
+.s-rec i{width:10px;height:10px;border-radius:50%;background:#e2493c;animation:recBlink 1.2s steps(1) infinite}
+@keyframes recBlink{50%{opacity:0}}
+.s-tape{top:-14px;inset-inline-end:14%;width:120px;height:30px;background:color-mix(in srgb,var(--t-text) 28%,transparent);transform:rotate(-7deg);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.s-tape2{inset-inline-end:auto;inset-inline-start:42%;transform:rotate(5deg)}
+.s-stamp{top:18px;inset-inline-end:34px;width:78px;height:78px;border-radius:50%;border:3px double var(--t-accent);color:var(--t-accent);display:grid;place-content:center;text-align:center;font-size:11px;transform:rotate(-14deg);opacity:.9}
+.s-stamp b{display:block;font:400 26px/1 var(--px);letter-spacing:0}
+.s-stamp2{inset-inline-end:auto;inset-inline-start:46%;top:-30px;font-size:15px;line-height:1.1;background:var(--t-bg);transform:rotate(9deg)}
+.s-round{top:-46px;inset-inline-end:40px;width:110px;height:110px;color:var(--t-accent)}
+.s-round svg{width:100%;height:100%;animation:spin 18s linear infinite;overflow:visible}
+.s-round text{font:400 9.6px var(--px);letter-spacing:.18em;fill:currentColor}
+.s-round span{position:absolute;inset:0;display:grid;place-content:center;font-size:22px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.s-label{bottom:20px;inset-inline-start:30px;padding:7px 12px;background:var(--t-text);color:var(--t-bg);transform:rotate(-3deg)}
+.s-star{top:-34px;inset-inline-end:30px;width:84px;height:84px;display:grid;place-content:center;background:var(--t-bg);color:var(--t-accent);transform:rotate(12deg);
+  clip-path:polygon(50% 0,61% 31%,95% 34%,68% 55%,79% 91%,50% 70%,21% 91%,32% 55%,5% 34%,39% 31%)}
+.s-star span{font-size:15px;margin-top:6px}
+.s-hi{top:-58px;inset-inline-start:46%;display:flex;align-items:flex-end;gap:4px;color:var(--t-accent);transform:rotate(-6deg)}
+.s-hi span{font:700 24px/1 var(--ar-display);letter-spacing:0}
+html[lang="en"] .s-hi span{font:400 18px/1 var(--px)}
+.s-hi svg{width:54px;height:36px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+html[dir="rtl"] .s-hi svg{transform:scaleX(-1)}
+@media (max-width:700px){
+  .sticker{transform-origin:center;scale:.72}
+  .s-round{top:-40px;inset-inline-end:8px}
+  .s-stamp{inset-inline-end:10px}
+  .ribbon{margin-top:22px}
+  .ribbon-t{padding:10px 0 9px}
+  .s-rec{top:-15px;inset-inline-end:16px;background:var(--t-bg)}
+  .s-star{top:-40px;inset-inline-end:-10px}
+}
+main{overflow-x:clip}
+/* phones: crooked titles instead of crooked panels (whole tilted panels are heavy on iOS) */
+html.lite main > section:nth-of-type(odd):not(.hero) .head h2{transform:rotate(-1.6deg);transform-origin:0 100%}
+html.lite main > section:nth-of-type(even) .head h2{transform:rotate(1.4deg);transform-origin:100% 100%}
+@media (prefers-reduced-motion:reduce){ .ribbon-t,.s-round svg,.s-rec i{animation:none} }
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("theme");document.documentElement.dataset.theme=t||"navy";})();</script>
 </head>
@@ -2062,6 +2144,20 @@ renderContact();
   if(REDUCED || LITE) return;
   const root = document.documentElement; root.classList.add("scrub");
   const items = [...document.querySelectorAll("main > section:not(.hero) > .wrap")].map(w => ({ w, sec: w.parentElement }));
+  /* each folder lands differently and rests a little crooked, like papers thrown on a desk
+     tilt/shift = resting state · rx ry rz tx ty sc = how far it comes from */
+  const FEEL = {
+    _:       { tilt: 0,    shift: 0,   rx: 9,  ry: 0,   rz: 0,   tx: 0,    ty: 70,  sc: .035, origin: "50% 0%" },
+    work:    { tilt: -.7,  shift: -18, rx: 14, ry: 0,   rz: -3,  tx: 0,    ty: 90,  sc: .04,  origin: "50% 0%" },
+    ai:      { tilt: 1.1,  shift: 26,  rx: 0,  ry: -16, rz: 6,   tx: 220,  ty: 40,  sc: .06,  origin: "100% 50%" },
+    stills:  { tilt: -1.4, shift: -10, rx: 0,  ry: 0,   rz: -9,  tx: -60,  ty: -40, sc: .12,  origin: "0% 0%" },
+    designs: { tilt: .8,   shift: 14,  rx: 6,  ry: 0,   rz: 4,   tx: 0,    ty: 60,  sc: .22,  origin: "50% 50%" },
+    gear:    { tilt: -.5,  shift: -30, rx: 0,  ry: 22,  rz: -2,  tx: -200, ty: 30,  sc: .05,  origin: "0% 50%" },
+    me:      { tilt: 1.6,  shift: 20,  rx: 0,  ry: 0,   rz: 12,  tx: 80,   ty: 140, sc: .06,  origin: "100% 100%" },
+    awards:  { tilt: -2.2, shift: -40, rx: 0,  ry: 0,   rz: -6,  tx: 0,    ty: 0,   sc: -.25, origin: "50% 50%" },
+    shots:   { tilt: 1,    shift: 24,  rx: 10, ry: -10, rz: 7,   tx: 160,  ty: 60,  sc: .05,  origin: "100% 0%" },
+    contact: { tilt: -.4,  shift: 0,   rx: 18, ry: 0,   rz: 0,   tx: 0,    ty: 110, sc: .08,  origin: "50% 100%" }
+  };
   const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
   const ease = t => 1 - Math.pow(1 - t, 3);
   let queued = false;
@@ -2074,11 +2170,15 @@ renderContact();
       const e = ease(clamp((vh - r.top) / (vh * .75)));
       const l = clamp(1 - r.bottom / (vh * .5));
       const leaving = l > 0;
-      const rx = (1 - e) * 9 - l * 5;
-      const ty = (1 - e) * 70 - l * 24;
-      const sc = 1 - (1 - e) * .035 - l * .03;
-      w.style.transformOrigin = leaving ? "50% 100%" : "50% 0%";
-      w.style.transform = `perspective(1800px) translate3d(0,${ty.toFixed(1)}px,0) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+      const P = FEEL[sec.id] || FEEL._, u = 1 - e, dir = document.documentElement.dir === "rtl" ? -1 : 1;
+      const rx = u * P.rx - l * 5;
+      const ry = u * P.ry * dir;
+      const rz = P.tilt * dir + u * P.rz * dir;
+      const tx = (P.shift + u * P.tx) * dir;
+      const ty = u * P.ty - l * 24;
+      const sc = 1 - u * P.sc - l * .03;
+      w.style.transformOrigin = leaving ? "50% 100%" : P.origin;
+      w.style.transform = `perspective(1800px) translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotate(${rz.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
       w.style.opacity = ((.25 + e * .75) * (1 - l * .4)).toFixed(3);
     }
   };
@@ -2305,6 +2405,51 @@ if("IntersectionObserver" in window){
   document.querySelectorAll("main > section").forEach(sec => io.observe(sec));
   els.filter(el => !el.closest("main > section")).forEach(el => el.classList.add("in"));
 })();
+/* ============ v20 · ribbons between sections + stickers on the folders ============ */
+(function(){
+  const ar = () => LANG !== "en";
+  const RIB = [
+    { after: "intro-end", cls: "r1", ar: "تصوير · مونتاج · تلوين · تصميم · ذكاء اصطناعي", en: "SHOOT · EDIT · COLOR · DESIGN · AI" },
+    { after: "stills",    cls: "r2", ar: "كل لقطة لها قصة", en: "EVERY FRAME TELLS A STORY" },
+    { after: "me",        cls: "r3", ar: "من ورقلة إلى الدوحة", en: "FROM OUARGLA TO DOHA" },
+    { after: "shots",     cls: "r1 r4", ar: "خلّنا نصنع شيئًا جميلًا", en: "LET'S MAKE SOMETHING GOOD" }
+  ];
+  const bands = [];
+  RIB.forEach(R => {
+    const sec = document.getElementById(R.after); if(!sec) return;
+    const d = document.createElement("div"); d.className = "ribbon " + R.cls; d.setAttribute("aria-hidden", "true");
+    d.innerHTML = `<div class="ribbon-t"></div>`;
+    sec.after(d); bands.push({ d, R });
+  });
+  const fill = () => bands.forEach(({ d, R }) => {
+    const t = (ar() ? R.ar : R.en) + "   ✦   ";
+    const one = `<span>${t.repeat(4)}</span>`;
+    d.firstChild.innerHTML = one + one;
+  });
+  fill(); RERENDER.push(fill);
+  /* only move while on screen */
+  const io = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle("go", en.isIntersecting)));
+  bands.forEach(({ d }) => io.observe(d));
+
+  const ST = [
+    { sec: "work",    cls: "s-rec",   html: `<i></i>REC` },
+    { sec: "ai",      cls: "s-tape",  html: `` },
+    { sec: "stills",  cls: "s-stamp", html: `<b>35</b>mm` },
+    { sec: "designs", cls: "s-round", html: `<svg viewBox="0 0 100 100"><defs><path id="sr" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"/></defs><text><textPath href="#sr">MADE IN DOHA · MADE IN DOHA · </textPath></text></svg><span>✦</span>` },
+    { sec: "gear",    cls: "s-label", html: `4K · 60P` },
+    { sec: "me",      cls: "s-tape s-tape2", html: `` },
+    { sec: "awards",  cls: "s-star",  html: `<span>№1</span>` },
+    { sec: "shots",   cls: "s-stamp s-stamp2", html: `ON<br>SET` },
+    { sec: "contact", cls: "s-hi",    html: `<span data-ar="قل مرحبا" data-en="SAY HI"></span><svg viewBox="0 0 60 40"><path d="M4 6c18 2 34 10 44 26m0 0l-12-2m12 2l2-12"/></svg>` }
+  ];
+  const lbl = () => document.querySelectorAll(".sticker [data-ar]").forEach(x => x.textContent = ar() ? x.dataset.ar : x.dataset.en);
+  ST.forEach(S => {
+    const w = document.querySelector(`#${S.sec} > .wrap`); if(!w) return;
+    const e = document.createElement("span"); e.className = "sticker " + S.cls; e.setAttribute("aria-hidden", "true"); e.innerHTML = S.html;
+    w.appendChild(e);
+  });
+  lbl(); RERENDER.push(lbl);
+})();
 /* ============ mascot: pixel Karam travels with the scroll, one pose per section ============ */
 (function(){
   const STAGES = [
@@ -2349,7 +2494,10 @@ if("IntersectionObserver" in window){
   const target = () => {
     const vw = innerWidth, vh = innerHeight, W = W0, pad = vw < 700 ? 8 : 26, sy = window.__lenis ? window.__lenis.scroll : scrollY;
     const rtl = document.documentElement.dir === "rtl";
-    const sideX = k => { const left = (k % 2 === 0) === rtl; return left ? pad : vw - W - pad; };
+    /* a hand-picked "random" route: side and height change irregularly */
+    const ROUTE = [[0, 0], [1, .22], [1, 0], [0, .3], [1, .08], [0, .14], [0, 0], [1, .26], [0, .1], [1, 0]];
+    const sideX = k => { const s = ROUTE[k % ROUTE.length][0], left = (s === 0) === rtl; return left ? pad : vw - W - pad; };
+    const liftY = k => ROUTE[k % ROUTE.length][1] * Math.min(vh * .9 - W, 420);
     const baseY = vh - W - (vw < 700 ? 14 : 30);
     // which stage, and how far into the hand-over to the next one
     let i = 0, b = 0;
@@ -2358,8 +2506,10 @@ if("IntersectionObserver" in window){
     if(nxt){ const top = tops[i + 1] - sy; b = clamp((vh * .95 - top) / (vh * .45)); }
     const e = ease(b);
     tx = sideX(i) + (nxt ? (sideX(i + 1) - sideX(i)) * e : 0);
-    ty = baseY - Math.sin(Math.PI * b) * Math.min(160, vh * .2);
-    tr = Math.sin(Math.PI * b) * (sideX(i + 1) > sideX(i) ? 10 : -10);
+    const same = nxt && sideX(i + 1) === sideX(i);
+    const arc = same ? Math.min(240, vh * .3) : Math.min(160, vh * .2);
+    ty = baseY - (liftY(i) + (nxt ? (liftY(i + 1) - liftY(i)) * e : 0)) - Math.sin(Math.PI * b) * arc;
+    tr = same ? Math.sin(Math.PI * 2 * b) * 14 : Math.sin(Math.PI * b) * (sideX(i + 1) > sideX(i) ? 10 : -10);
     const firstTop = tops[0] - sy;
     to = clamp((vh * .9 - firstTop) / (vh * .3));
     setPose(b > .5 && nxt ? i + 1 : i);
