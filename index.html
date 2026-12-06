@@ -1080,6 +1080,11 @@ html.lite .pc{transition-delay:0ms !important}
 /* phones: show every folder and its content straight away (no scroll reveal) */
 html.lite main > section > .wrap{opacity:1 !important;transform:none !important;transition:none !important}
 html.lite .rv{opacity:1 !important;transform:none !important;filter:none !important;transition:none !important}
+/* showreels: real video files, playing in place */
+.reel-card > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;background:#000}
+.reel-card::after{background:linear-gradient(180deg,transparent 72%,rgba(13,10,11,.45))}
+.reel-card.sound-on::after{display:none}
+.reel-play svg{width:15px;height:13px;fill:currentColor}
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("theme");document.documentElement.dataset.theme=t||"navy";})();</script>
 </head>
@@ -1147,12 +1152,12 @@ html.lite .rv{opacity:1 !important;transform:none !important;filter:none !import
       </div>
       
       <div class="stage trio">
-        <figure class="reel-card wide" data-drive="14vcujbQAtlc2ZAf1p5aYgV9bgFteo9Vo">
-          <img src="media/reel-wide.jpg" alt="Karam Sioued Showreel 2026">
+        <figure class="reel-card wide">
+          <video src="media/reels/showreel-wide.mp4" poster="media/reel-wide.jpg" muted loop playsinline preload="metadata" aria-label="Karam Sioued Showreel 2026"></video>
           <button class="sound reel-play" type="button"></button>
         </figure>
-        <figure class="reel-card tall" data-drive="1Rp_5caHkuvjGV7HS_kiwLL8aPp00mVDN">
-          <img src="media/reel-vertical.jpg" alt="Karam Sioued Showreel — vertical">
+        <figure class="reel-card tall">
+          <video src="media/reels/showreel-vertical.mp4" poster="media/reel-vertical.jpg" muted loop playsinline preload="metadata" aria-label="Karam Sioued Showreel — vertical"></video>
           <button class="sound reel-play" type="button"></button>
         </figure>
       </div>
@@ -1976,18 +1981,29 @@ try{ if(localStorage.getItem("lang") === "en") setLang("en"); }catch(e){}
 
 /* hero reels: posters show the "Showreel" title frame; a tap plays the full video from Google Drive in place */
 (function(){
-  const ICON = '<svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg>';
+  const SND_ON = '<svg viewBox="0 0 16 14"><path d="M0 4h4l5-4v14l-5-4H0z"/><path d="M11 4c1.4 1.4 1.4 4.6 0 6M13 2c2.6 2.6 2.6 7.4 0 10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+  const SND_OFF = '<svg viewBox="0 0 16 14"><path d="M0 4h4l5-4v14l-5-4H0z"/><path d="M11 4l5 6M16 4l-5 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
   const cards = [...document.querySelectorAll(".reel-card")];
   const label = () => cards.forEach(c => {
     const b = c.querySelector(".reel-play"); if(!b) return;
     const en = LANG === "en", tall = c.classList.contains("tall");
-    b.innerHTML = ICON + `<span>${tall ? (en ? "Vertical" : "الطولي") : (en ? "Watch the showreel" : "شاهد الشوريل")}</span>`;
+    const on = c.classList.contains("sound-on");
+    b.innerHTML = (on ? SND_OFF : SND_ON) + `<span>${on ? (en ? "Mute" : "كتم الصوت") : tall ? (en ? "Sound" : "بالصوت") : (en ? "Play with sound" : "شغّل بالصوت")}</span>`;
   });
+  /* the reels play on their own (muted) while on screen; a tap turns the sound on and starts from the top */
+  const vids = cards.map(c => c.querySelector("video")).filter(Boolean);
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if(e.isIntersecting){ v.play().catch(() => setTimeout(() => v.play().catch(() => {}), 800)); } else if(v.muted){ v.pause(); }
+  }), { threshold: .25 });
+  vids.forEach(v => io.observe(v));
   cards.forEach(c => c.addEventListener("click", () => {
-    if(c.classList.contains("playing")) return;
-    c.classList.add("playing");
-    c.querySelector(".reel-play")?.remove();
-    c.insertAdjacentHTML("beforeend", `<iframe src="https://drive.google.com/file/d/${c.dataset.drive}/preview" allow="autoplay; fullscreen" allowfullscreen title="Showreel"></iframe>`);
+    const v = c.querySelector("video"); if(!v) return;
+    const on = c.classList.contains("sound-on");
+    cards.forEach(o => { if(o !== c){ const ov = o.querySelector("video"); if(ov){ ov.muted = true; } o.classList.remove("sound-on"); } });
+    if(on){ v.muted = true; c.classList.remove("sound-on"); }
+    else { v.muted = false; v.currentTime = 0; v.play().catch(() => {}); c.classList.add("sound-on"); }
+    label();
   }));
   RERENDER.push(label);
   label();
