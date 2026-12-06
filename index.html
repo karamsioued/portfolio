@@ -2283,8 +2283,10 @@ if("IntersectionObserver" in window){
   const groups = [".section .head", ".tabs", ".deck", ".portrait", ".me-copy > *", ".award", ".gear-col", ".channels > *", ".contact h2", ".contact p"];
   const els = [];
   groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--rd", (i % 4) * .09 + "s"); els.push(el); }));
-  const io = new IntersectionObserver(entries => entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
-  els.forEach(el => io.observe(el));
+  /* watch the sections, not the items: items inside a tilted, clipped folder are never reported as visible by the browser */
+  const io = new IntersectionObserver(entries => entries.forEach(en => { if(en.isIntersecting){ en.target.querySelectorAll(".rv:not(.in)").forEach(x => x.classList.add("in")); io.unobserve(en.target); } }), { threshold: 0, rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll("main > section").forEach(sec => io.observe(sec));
+  els.filter(el => !el.closest("main > section")).forEach(el => el.classList.add("in"));
 })();
 </script>
 </body>
