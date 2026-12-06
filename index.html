@@ -5,7 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.classList.add("js")</script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<title>Karam Sioued — مصوّر فيديو</title>
+<title>Karam's Portfolio</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Karam's Portfolio">
+<meta property="og:title" content="Karam's Portfolio">
+<meta property="og:description" content="مصوّر فيديو ومونتير في الدوحة · Videographer &amp; Video Editor in Doha">
+<meta property="og:url" content="https://karamsioued.github.io/portfolio/">
+<meta property="og:image" content="https://karamsioued.github.io/portfolio/media/brand/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Karam's Portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Karam's Portfolio">
+<meta name="twitter:image" content="https://karamsioued.github.io/portfolio/media/brand/og.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="media/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="media/brand/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="media/brand/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Karam">
+<meta name="theme-color" content="#0a111c">
 <meta name="description" content="Karam Sioued، مصوّر فيديو ومونتير وطيّار درون مقيم في الدوحة. أعماله في العقارات والسيارات والإعلانات والتصوير الجوي والتغطيات الصحفية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1085,6 +1103,50 @@ html.lite .rv{opacity:1 !important;transform:none !important;filter:none !import
 .reel-card::after{background:linear-gradient(180deg,transparent 72%,rgba(13,10,11,.45))}
 .reel-card.sound-on::after{display:none}
 .reel-play svg{width:15px;height:13px;fill:currentColor}
+/* =====================================================================
+   v17 · photo strip + full-screen photo viewer
+   ===================================================================== */
+.deck.strip{aspect-ratio:auto !important;height:auto !important;max-width:none !important;width:100% !important;margin-inline:0 !important;background:none !important;padding:0 !important;box-shadow:none !important}
+.deck.strip::before,.deck.strip::after{display:none !important}
+.strip-track{--h:clamp(300px,54vh,520px);display:flex;align-items:center;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:2px 0 6px}
+.strip-track::-webkit-scrollbar{display:none}
+.sc-card{flex:none;position:relative;width:min(calc(var(--h) * var(--ar)),84vw);aspect-ratio:var(--ar);padding:0;margin:0;border:0;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.04);scroll-snap-align:start;cursor:zoom-in;box-shadow:0 18px 34px -22px rgba(0,0,0,.9);transition:width .35s ease}
+.sc-card img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.sc-card img.ld{opacity:1}
+@media (hover:hover){ .sc-card:hover img.ld{transform:scale(1.035)} }
+.sc-card.noimg{display:none}
+.strip-ui{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px}
+.strip-ui .pcount{min-width:76px;text-align:center;color:var(--t-muted)}
+.strip-ui .pcount b{color:var(--t-text);font-weight:500}
+.sbtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.sbtn.prev svg{transform:scaleX(-1)}
+html[dir="rtl"] .sbtn.prev svg{transform:none}
+html[dir="rtl"] .sbtn.next svg{transform:scaleX(-1)}
+@media (max-width:600px){ .strip-track{--h:clamp(260px,58vw,420px);gap:10px} .sc-card{border-radius:12px} }
+
+.pv{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:rgba(6,10,17,.97);opacity:0;transition:opacity .24s ease}
+.pv[hidden]{display:none}
+.pv.open{opacity:1}
+.pv-top{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 12px) 18px 6px;color:#eef2f8}
+.pv-count{font-size:14px;letter-spacing:.08em;color:#aebbd0}
+.pv-x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.09);color:#fff;display:grid;place-items:center;cursor:pointer}
+.pv-x svg{width:14px;height:14px;stroke:currentColor;stroke-width:2}
+.pv-track{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.pv-track::-webkit-scrollbar{display:none}
+.pv-s{flex:0 0 100%;height:100%;margin:0;padding:6px 14px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;scroll-snap-stop:always}
+.pv-s img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;opacity:0;transform:scale(.985);transition:opacity .3s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.pv-s img.ld{opacity:1;transform:none}
+.pv-cap{padding:10px 18px calc(env(safe-area-inset-bottom) + 18px);text-align:center;color:#aebbd0;font-size:15px;min-height:22px}
+.pv-nav{position:absolute;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.09);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.pv-nav:hover{background:rgba(255,255,255,.18)}
+.pv-nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.pv-nav.prev{inset-inline-start:18px}
+.pv-nav.next{inset-inline-end:18px}
+.pv-nav.prev svg{transform:scaleX(-1)}
+html[dir="rtl"] .pv-nav.prev svg{transform:none}
+html[dir="rtl"] .pv-nav.next svg{transform:scaleX(-1)}
+.pv.single .pv-nav{display:none}
+@media (hover:none),(max-width:700px){ .pv-nav{display:none} }
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("theme");document.documentElement.dataset.theme=t||"navy";})();</script>
 </head>
@@ -1686,7 +1748,94 @@ class Pile{
   }
   destroy(){ clearInterval(this.timer); clearTimeout(this.nt); this.io.disconnect(); this.ro.disconnect(); this.el.classList.remove("pile", "open"); }
 }
-const makeDeck = (el, items, mode) => mode === "album" ? new Pile(el, items) : new Deck(el, items, mode);
+/* photos: one clean row you swipe through (native scroll, smooth on phones); a tap opens the viewer */
+class Strip{
+  constructor(el, items){
+    this.el = el; this.items = items; this.n = items.length;
+    el.classList.add("strip"); el.classList.remove("pile", "open");
+    const AR = { v: 2/3, h: 3/2, s: 1 };
+    el.innerHTML = `<div class="strip-track">${items.map((it, i) => `<button type="button" class="sc-card" data-i="${i}" style="--ar:${(it.ratio || AR[it.o] || 4/5).toFixed(4)}" aria-label="${esc(L(it.g))}"><img alt="" loading="lazy" decoding="async" src="${it.src || thumb(it.id, 1200)}"></button>`).join("")}</div>
+      <div class="strip-ui"><button class="dbtn sbtn prev" type="button" aria-label="Previous">${CHEV}</button><span class="pcount mono"><b>01</b> / ${pad2(this.n)}</span><button class="dbtn sbtn next" type="button" aria-label="Next">${CHEV}</button></div>`;
+    this.track = el.querySelector(".strip-track"); this.countEl = el.querySelector(".pcount b");
+    this.cards = [...el.querySelectorAll(".sc-card")];
+    this.cards.forEach((c, i) => {
+      const img = c.querySelector("img"), it = items[i];
+      const done = () => { if(img.naturalWidth){ it.ratio = img.naturalWidth / img.naturalHeight; c.style.setProperty("--ar", it.ratio.toFixed(4)); } img.classList.add("ld"); };
+      if(img.complete && img.naturalWidth) done(); else img.addEventListener("load", done, { once: true });
+      img.addEventListener("error", () => { if(!it.id || !retryThumb(img, it.id, 1200, false)) c.classList.add("noimg"); });
+    });
+    this.track.addEventListener("click", e => { const c = e.target.closest(".sc-card"); if(c) this.show(+c.dataset.i); });
+    const rtl = () => document.documentElement.dir === "rtl";
+    const step = d => { const c = this.cards[0]; const w = c ? c.getBoundingClientRect().width + 12 : 300; this.track.scrollBy({ left: d * w * (rtl() ? -1 : 1), behavior: "smooth" }); };
+    el.querySelector(".sbtn.prev").onclick = () => step(-1);
+    el.querySelector(".sbtn.next").onclick = () => step(1);
+    let q = false;
+    this.onScroll = () => { if(q) return; q = true; requestAnimationFrame(() => { q = false;
+      const t = this.track.getBoundingClientRect(), mid = rtl() ? t.right : t.left; let best = 0, bd = 1e9;
+      this.cards.forEach((c, i) => { const r = c.getBoundingClientRect(), d = Math.abs((rtl() ? r.right : r.left) - mid); if(d < bd){ bd = d; best = i; } });
+      this.countEl.textContent = pad2(best + 1); }); };
+    this.track.addEventListener("scroll", this.onScroll, { passive: true });
+  }
+  show(i){
+    const list = this.items.map(it => ({ id: it.id, src: it.src, title: L(it.g), cat: it.g.en, image: true, ratio: it.ratio }));
+    openLB(list[i], list, i);
+  }
+  destroy(){ this.track.removeEventListener("scroll", this.onScroll); this.el.classList.remove("strip"); }
+}
+const makeDeck = (el, items, mode) => mode === "album" ? new Strip(el, items) : new Deck(el, items, mode);
+
+/* photo viewer: full screen, swipe between photos (native scroll-snap), simple fade */
+const PV = (() => {
+  const el = document.createElement("div"); el.className = "pv"; el.hidden = true;
+  el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+  el.innerHTML = `<div class="pv-top"><span class="pv-count mono"></span><button class="pv-x" type="button" aria-label="Close"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
+    <div class="pv-track"></div>
+    <button class="pv-nav prev" type="button" aria-label="Previous">${CHEV}</button><button class="pv-nav next" type="button" aria-label="Next">${CHEV}</button>
+    <div class="pv-cap"></div>`;
+  document.body.appendChild(el);
+  const track = el.querySelector(".pv-track"), count = el.querySelector(".pv-count"), cap = el.querySelector(".pv-cap");
+  let list = [], cur = 0, closing = null, q = false;
+  const rtl = () => document.documentElement.dir === "rtl";
+  const load = i => { const f = track.children[i]; if(!f) return; const img = f.querySelector("img[data-src]"); if(img){ img.src = img.dataset.src; img.removeAttribute("data-src"); } };
+  const mark = i => { cur = i; count.textContent = list.length > 1 ? `${pad2(i + 1)} / ${pad2(list.length)}` : ""; cap.textContent = list[i] ? list[i].title || "" : ""; load(i - 1); load(i); load(i + 1); };
+  track.addEventListener("scroll", () => { if(q) return; q = true; requestAnimationFrame(() => { q = false; const i = Math.round(Math.abs(track.scrollLeft) / track.clientWidth); if(i !== cur && i >= 0 && i < list.length) mark(i); }); }, { passive: true });
+  const go = d => track.scrollBy({ left: d * track.clientWidth * (rtl() ? -1 : 1), behavior: "smooth" });
+  el.querySelector(".pv-nav.prev").onclick = () => go(-1);
+  el.querySelector(".pv-nav.next").onclick = () => go(1);
+  const close = () => {
+    if(el.hidden) return;
+    el.classList.remove("open");
+    document.body.style.overflow = ""; window.__lenis?.start();
+    clearTimeout(closing); closing = setTimeout(() => { el.hidden = true; track.innerHTML = ""; }, 260);
+  };
+  el.querySelector(".pv-x").onclick = close;
+  track.addEventListener("click", e => { if(!e.target.closest("img")) close(); });
+  addEventListener("keydown", e => {
+    if(el.hidden) return;
+    if(e.key === "Escape") close();
+    if(e.key === "ArrowLeft") go(rtl() ? 1 : -1);
+    if(e.key === "ArrowRight") go(rtl() ? -1 : 1);
+  });
+  const open = (items, i) => {
+    clearTimeout(closing);
+    list = items; cur = -1;
+    track.innerHTML = items.map(w => `<figure class="pv-s"><img alt="${esc(w.title || "")}" decoding="async" data-src="${w.src || thumb(w.id, 1600)}"${w.id ? ` data-id="${w.id}"` : ""}></figure>`).join("");
+    track.querySelectorAll("img").forEach(img => {
+      img.addEventListener("load", () => img.classList.add("ld"));
+      img.addEventListener("error", () => { if(img.dataset.id && !img.dataset.f){ img.dataset.f = 1; img.src = `https://drive.google.com/thumbnail?id=${img.dataset.id}&sz=w1600`; } });
+    });
+    el.classList.toggle("single", items.length < 2);
+    el.hidden = false; document.body.style.overflow = "hidden"; window.__lenis?.stop();
+    const f = track.children[i];
+    track.scrollLeft = 0;
+    if(f) track.scrollLeft = f.offsetLeft - track.offsetLeft;
+    if(f && Math.round(Math.abs(track.scrollLeft) / track.clientWidth) !== i) f.scrollIntoView({ block: "nearest", inline: "start" });
+    mark(i);
+    requestAnimationFrame(() => el.classList.add("open"));
+    el.querySelector(".pv-x").focus({ preventScroll: true });
+  };
+  return { open, close };
+})();
 
 function mount(groups, tabsEl, deckEl, mode){
   let current = groups[0].key, deck = null;
@@ -1804,6 +1953,8 @@ function lbShow(w, dir){
   if(im && im.decode) Promise.race([im.decode().catch(() => {}), new Promise(res => setTimeout(res, 250))]).then(go); else go();
 }
 function openLB(w, list, index){
+  const L0 = list || [w];
+  if(L0.every(x => x.image && !x.video)) return PV.open(L0, list ? (index || 0) : 0);
   lastFocus = document.activeElement;
   LBLIST = list || null; LBI = index || 0;
   window.__lenis?.stop();
@@ -1962,7 +2113,7 @@ function setLang(lang){
   LANG = lang;
   const root = document.documentElement;
   root.lang = lang; root.dir = lang === "en" ? "ltr" : "rtl";
-  document.title = lang === "en" ? "Karam Sioued — Videographer" : "Karam Sioued — مصوّر فيديو";
+  document.title = "Karam's Portfolio";
   RERENDER.forEach(fn => fn());
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for(let n; (n = walker.nextNode()); ){
